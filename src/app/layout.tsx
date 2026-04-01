@@ -5,7 +5,7 @@ import "./globals.css";
 const iranYekan = localFont({
   src: [
     {
-      path: "../public/assets/fonts/yekan-font/Yekan.woff2",
+      path: "../../public/assets/fonts/yekan-font/Yekan.woff2",
     },
   ],
   variable: "--font-iran-yekan",
