@@ -1,6 +1,7 @@
 const routes = {
     landing: '/landing',
-    quiz: '/quiz'
+    quiz: '/quiz',
+    result: '/result',
 }
 
 export default routes;
