@@ -2,7 +2,7 @@ import { create } from "zustand"
 import { Question } from "../types/question.types"
 import { createJSONStorage, persist } from "zustand/middleware"
 
-type Answers = Record<number, string>
+export type Answers = Record<number, string>
 
 type QuizStore = {
     questions: Question[]
@@ -14,7 +14,7 @@ type QuizStore = {
 
     currentQuestion: () => Question
     currentQuestionAnswer: () => string
-    answerQuestion: (questionId: number, optionId: string) => void
+    answerQuestion: (questionId: number, answer: string) => void
     getAnswers: () => Answers,
 
     next: () => void
@@ -74,11 +74,11 @@ export const useQuizStore = create<QuizStore>()(
             },
             getAnswers: () => get().answers,
 
-            answerQuestion: (questionId, optionId) => {
+            answerQuestion: (questionId, answer) => {
                 set((state) => ({
                     answers: {
                         ...state.answers,
-                        [questionId]: optionId,
+                        [questionId]: answer,
                     },
                 }))
             },

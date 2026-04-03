@@ -7,6 +7,7 @@ const QuizPage = () => {
     currentQuestion: getCurrentQuestion,
     currentIndex,
     questions,
+    hasHydrate,
     currentQuestionAnswer,
     next,
     prev,
@@ -15,6 +16,9 @@ const QuizPage = () => {
 
   const currentQuestion = getCurrentQuestion();
   const answer = currentQuestionAnswer();
+
+  if(!hasHydrate)
+    return 'loading...'
 
   return (
     <div>

@@ -12,7 +12,7 @@ type Props = {
   hasPrev: boolean;
   isLast: boolean;
   answer: string;
-  onAnswer: (questionId: number, optionId: string) => void;
+  onAnswer: (questionId: number, answer: string) => void;
   onNext: () => void;
   onPrev: () => void;
 };
@@ -45,7 +45,7 @@ export const QuestionCard: FC<Props> = ({
           onChange={(value) => onAnswer(question.id, value)}
         >
           {question.options.map((option) => (
-            <RadioItem key={option.id} value={option.id}>
+            <RadioItem key={option.id} value={option.value}>
               {option.text}
             </RadioItem>
           ))}
