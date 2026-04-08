@@ -65,8 +65,8 @@ export function RadioItem({
   return (
     <label
       className={cn(
-        "flex items-center gap-3 cursor-pointer rounded-md border border-border p-3 transition hover:bg-surface",
-        checked && "border-primary bg-primary/5",
+        "flex items-center gap-3 cursor-pointer rounded-md border border-border p-3 select-none transition-colors",
+        checked && "bg-primary text-white",
         className,
       )}
     >
@@ -81,14 +81,13 @@ export function RadioItem({
         />
         <span
           className={cn(
-            "h-4 w-4 rounded-full border border-border flex items-center justify-center",
-            checked && "border-primary",
+            "h-4 w-4 rounded-full border border-border flex items-center justify-center transition-colors",
+            checked && "border-white",
           )}
         >
-          {checked && <span className="h-2 w-2 rounded-full bg-primary" />}
+          {checked && <span className="h-2 w-2 rounded-full bg-white" />}
         </span>
       </span>
-
       {children}
     </label>
   );

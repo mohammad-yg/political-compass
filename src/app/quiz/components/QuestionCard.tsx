@@ -33,7 +33,7 @@ export const QuestionCard: FC<Props> = ({
   };
 
   return (
-    <div>
+    <div className="p-2">
       <div>
         <h5 className="font-bold text-lg">
           {question.id}-{question.text}

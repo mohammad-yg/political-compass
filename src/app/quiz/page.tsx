@@ -17,21 +17,18 @@ const QuizPage = () => {
   const currentQuestion = getCurrentQuestion();
   const answer = currentQuestionAnswer();
 
-  if(!hasHydrate)
-    return 'loading...'
+  if (!hasHydrate) return "loading...";
 
   return (
-    <div>
-      <QuestionCard
-        question={currentQuestion}
-        onAnswer={answerQuestion}
-        onNext={next}
-        onPrev={prev}
-        hasPrev={currentIndex !== 0}
-        isLast={currentIndex === questions.length - 1}
-        answer={answer}
-      />
-    </div>
+    <QuestionCard
+      question={currentQuestion}
+      onAnswer={answerQuestion}
+      onNext={next}
+      onPrev={prev}
+      hasPrev={currentIndex !== 0}
+      isLast={currentIndex === questions.length - 1}
+      answer={answer}
+    />
   );
 };
 
