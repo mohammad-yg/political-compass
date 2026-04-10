@@ -30,7 +30,7 @@ export default function RootLayout({
       lang="fa"
       className={`${iranYekan.variable} h-full antialiased`}
     >
-      <body className="min-h-full p-3 relative">{children}</body>
+      <body className="h-full p-3 relative">{children}</body>
     </html>
   );
 }
