@@ -11,8 +11,6 @@ export const useResult = (answers: Answers): Result | null => {
 
     Object.values(answers).forEach(ans => {
         const [direction, value] = ans.trim().toLowerCase().split(":")
-        console.log({ answers: JSON.stringify(answers), direction, value });
-
 
         if (direction === "r")
             xAnswers.push(+value)
@@ -20,9 +18,9 @@ export const useResult = (answers: Answers): Result | null => {
         if (direction === "l")
             xAnswers.push(-+value)
 
-        if (direction === "at")
+        if (direction === "t")
             yAnswers.push(+value)
-        if (direction === "lb")
+        if (direction === "b")
             yAnswers.push(-+value)
     })
 
