@@ -6,7 +6,7 @@ import Link from "next/link";
 const LandingPage = () => {
   return (
     <div className="">
-      <Content className="pb-24">
+      <Content>
         <h1>قطب‌نمای سیاسی</h1>
 
         <p>
@@ -76,7 +76,7 @@ const LandingPage = () => {
           <strong>* مدت زمان انجام آزمون: حدود ۲ تا ۳ دقیقه</strong>
         </p>
       </Content>
-      <Link href={routes.quiz} className="absolute right-0 left-0 bottom-0 m-2 mb-6">
+      <Link href={routes.quiz} className="block mx-2 mt-6 mb-6">
         <Button className="w-full">شروع آزمون</Button>
       </Link>
     </div>
