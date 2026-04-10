@@ -65,7 +65,7 @@ export function RadioItem({
   return (
     <label
       className={cn(
-        "flex items-center gap-3 cursor-pointer rounded-md border border-border p-3 select-none transition-colors",
+        "flex items-center gap-3 cursor-pointer rounded-md border border-border p-3 select-none transition-colors shadow-md",
         checked && "bg-primary text-white",
         className,
       )}
