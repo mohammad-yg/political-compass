@@ -36,7 +36,7 @@ export const QuestionCard: FC<Props> = ({
     <div className="p-2">
       <div>
         <h5 className="font-bold text-lg">
-          {question.id}-{question.text}
+          {question.text}
         </h5>
         <RadioGroup
           className="mt-8"
