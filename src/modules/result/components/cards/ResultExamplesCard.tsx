@@ -1,9 +1,6 @@
-import Image from 'next/image';
 import { FC } from 'react';
 
-import { ResultCard, ResultContentSection } from '../shared';
-
-import FlagImage from '@/public/images/flag.png';
+import { ResultCardAccordion, ResultContentSection } from '../shared';
 
 type Props = {
   className?: string;
@@ -17,7 +14,7 @@ export const ResultExample: FC<Props> = ({
   className,
 }) => {
   return (
-    <ResultCard title="الگوهای مشابه در واقعیت" className={className}>
+    <ResultCardAccordion title="الگوهای مشابه در واقعیت" className={className}>
       <ResultContentSection
         title="دولت های امروزی :"
         paragraphs={similarStatesText}
@@ -26,6 +23,6 @@ export const ResultExample: FC<Props> = ({
         title={'نمونه های تاریخی :'}
         list={historicalExamples}
       />
-    </ResultCard>
+    </ResultCardAccordion>
   );
 };

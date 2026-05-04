@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FC } from 'react';
 
-import { ResultCard, ResultContentSection } from '../shared';
+import { ResultCardAccordion, ResultContentSection } from '../shared';
 
 import JusticeImage from '@/public/images/justice.png';
 
@@ -15,7 +15,7 @@ export const ResultJusticeDefinitionCard: FC<Props> = ({
   className,
 }) => {
   return (
-    <ResultCard className={className} title="عدالت">
+    <ResultCardAccordion className={className} title="عدالت">
       <Image
         src={JusticeImage}
         alt="background"
@@ -27,6 +27,6 @@ export const ResultJusticeDefinitionCard: FC<Props> = ({
         title="در این نگاه عدالت چگونه تعریف میشود ؟"
         paragraphs={[definition]}
       />
-    </ResultCard>
+    </ResultCardAccordion>
   );
 };

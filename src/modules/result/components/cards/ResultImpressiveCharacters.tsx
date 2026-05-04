@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import React, { FC } from 'react';
 
-import { ResultCard, ResultContentSection } from '../shared';
+import { ResultCardAccordion, ResultContentSection } from '../shared';
 
 import ImpressiveCharactersImage from '@/public/images/impressive-characters.png';
 
@@ -17,7 +17,7 @@ export const ResultImpressiveCharacters: FC<Props> = ({
   politics,
 }) => {
   return (
-    <ResultCard title="شخصیت های تاثیر گذار">
+    <ResultCardAccordion title="شخصیت های تاثیر گذار">
       <Image
         src={ImpressiveCharactersImage}
         alt="background"
@@ -37,6 +37,6 @@ export const ResultImpressiveCharacters: FC<Props> = ({
         title={'منتقدین'}
         list={againstTheorists.map((_) => _.name + ' ( ' + _.title + ' )')}
       />
-    </ResultCard>
+    </ResultCardAccordion>
   );
 };

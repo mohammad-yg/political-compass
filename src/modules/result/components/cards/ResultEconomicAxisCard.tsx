@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FC } from 'react';
 
-import { ResultCard, ResultContentSection } from '../shared';
+import { ResultCardAccordion, ResultContentSection } from '../shared';
 
 import EconomicAxisImage from '@/public/images/economic-axis.png';
 
@@ -19,7 +19,7 @@ export const ResultEconomicAxisCard: FC<Props> = ({
   weaknesses,
 }) => {
   return (
-    <ResultCard title="محور اقتصادی">
+    <ResultCardAccordion title="محور اقتصادی">
       <Image
         src={EconomicAxisImage}
         alt="background"
@@ -30,6 +30,6 @@ export const ResultEconomicAxisCard: FC<Props> = ({
       <ResultContentSection title={label} paragraphs={[overview]} />
       <ResultContentSection title={'نقاط قوت'} list={strengths} />
       <ResultContentSection title={'نقاط ضعف'} list={weaknesses} />
-    </ResultCard>
+    </ResultCardAccordion>
   );
 };

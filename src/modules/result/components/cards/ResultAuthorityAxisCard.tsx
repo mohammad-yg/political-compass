@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { FC } from 'react';
 
-import { ResultCard, ResultContentSection } from '../shared';
+import { ResultCardAccordion, ResultContentSection } from '../shared';
 
 import SocialAxisImage from '@/public/images/social-axis.png';
 
@@ -19,7 +19,7 @@ export const ResultAuthorityAxisCard: FC<Props> = ({
   weaknesses,
 }) => {
   return (
-    <ResultCard title="محور اقتدار">
+    <ResultCardAccordion title="محور اقتدار">
       <Image
         src={SocialAxisImage}
         alt="background"
@@ -30,6 +30,6 @@ export const ResultAuthorityAxisCard: FC<Props> = ({
       <ResultContentSection title={label} paragraphs={[overview]} />
       <ResultContentSection title={'نقاط قوت'} list={strengths} />
       <ResultContentSection title={'نقاط ضعف'} list={weaknesses} />
-    </ResultCard>
+    </ResultCardAccordion>
   );
 };

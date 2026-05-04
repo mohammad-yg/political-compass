@@ -16,7 +16,7 @@ export const ResultDescriptionCard: FC<Props> = ({
   className,
 }) => {
   return (
-    <ResultCard title={title} accordionDisabled className={cn(className)}>
+    <ResultCard title={title} className={cn(className)}>
       <ResultContentSection paragraphs={[text]} />
     </ResultCard>
   );
