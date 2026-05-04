@@ -33,8 +33,8 @@ export default async function RootLayout({
       className={`${iranYekan.variable} h-full antialiased`}
     >
       <InitClient />
-      <body className="h-full max-w-lg mx-auto">
-        <div className="p-3 relative">{children}</div>
+      <body className="h-full relative max-w-lg mx-auto">
+        <div className="p-3">{children}</div>
       </body>
     </html>
   );
