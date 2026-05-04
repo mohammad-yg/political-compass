@@ -7,26 +7,23 @@ import { Button } from '@/src/components/ul';
 import { logger } from '@/src/lib/logging';
 
 type Props = {
-  shareLink: string;
+  shareData: ShareData;
 };
 
-export const ResultShareButton: FC<Props> = ({ shareLink }) => {
+export const ResultShareButton: FC<Props> = ({ shareData }) => {
   const handleShare = async () => {
-    const shareData = {
-      title: 'تحلیل طیف‌سنجی سیاسی',
-      text: 'نتیجه تحلیل موقعیت سیاسی من را مشاهده کنید.',
-      url: shareLink,
-    };
-
     if (navigator.share && navigator.canShare(shareData)) {
       try {
-        await navigator.share(shareData);
+        await navigator.share({});
       } catch (error) {
         logger.error('result', 'share', { error }).catch();
       }
     } else {
-      navigator.clipboard.writeText(shareData.url);
-      alert('لینک کپی شد.');
+      navigator.clipboard
+        .writeText(shareData.text || shareData.url || '')
+        .then(() => {
+          alert('لینک کپی شد.');
+        });
     }
   };
 

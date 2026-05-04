@@ -12,7 +12,7 @@ export type InitResult = (arg: InitResultArg) => Promise<
   Result<{
     coordinate: Coordinate;
     content: ResultContent;
-    shareLink: string;
+    shareData: ShareData;
     quadrant: QuadrantType;
   }>
 >;

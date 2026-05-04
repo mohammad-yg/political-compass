@@ -1,6 +1,6 @@
 import { CalculateAnalysis, GenerateContents, InitResult } from '../types';
 
-import { generateShareLink } from './generate-share-link';
+import { generateShareData } from './generate-content/generators';
 
 export const createInitResult =
   (
@@ -10,7 +10,11 @@ export const createInitResult =
   async (args) => {
     const calcResult = calculateAnalysis(args);
     const content = generateContents(calcResult);
-    const shareLink = generateShareLink(calcResult.coordinates);
+    const shareData = generateShareData({
+      quadrantTitle: content.quadrantTitle,
+      quadrantDescription: content.quadrantDescription?.text || '',
+      coordinate: calcResult.coordinates,
+    });
 
     return {
       success: true,
@@ -18,7 +22,7 @@ export const createInitResult =
         content,
         coordinate: calcResult.coordinates,
         quadrant: calcResult.quadrant,
-        shareLink,
+        shareData,
       },
     };
   };

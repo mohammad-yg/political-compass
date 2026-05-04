@@ -6,10 +6,13 @@ import { Answer } from '../../exam/types';
 import { resultRegistry } from '../result-registry';
 import { InitResult } from '../types';
 
-export const initResultInServer: InitResult = async (answers: Answer[]) => {
-  const validatedAnswers = answersSchema.parse(answers);
+export const initResultInServer: InitResult = async (args) => {
+  const validatedAnswers = answersSchema.parse(args.answers);
 
-  return resultRegistry.initResult(validatedAnswers);
+  return resultRegistry.initResult({
+    answers: validatedAnswers,
+    coordinate: args.coordinate,
+  });
 };
 
 const answersSchema: z.ZodType<Answer[]> = z.array(

@@ -11,7 +11,7 @@ type State =
       status: 'ready';
       coordinate: Coordinate;
       content: ResultContent;
-      shareLink: string;
+      shareData: ShareData;
       quadrant: QuadrantType;
     };
 

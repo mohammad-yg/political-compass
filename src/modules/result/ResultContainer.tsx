@@ -64,7 +64,7 @@ export const ResultContainer: FC<Props> = ({ redirect }) => {
           title={result.content.quadrantDescription.title}
           text={result.content.quadrantDescription.text}
         />
-        <ResultShareButton shareLink={result.shareLink} />
+        <ResultShareButton shareData={result.shareData} />
         <ResultEconomicAxisCard
           label={result.content.economicAxis.label}
           overview={result.content.economicAxis.overview}
