@@ -1,0 +1,1 @@
+export { ResultOGImage } from './ResultOGImage';
