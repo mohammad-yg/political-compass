@@ -24,9 +24,7 @@ export const useResult = (
 
   useEffect(() => {
     if (answers && mounted)
-      initResult(answers).then((result) => {
-        console.log({ result });
-
+      initResult({ answers }).then((result) => {
         if (result.success) {
           setState({ status: 'ready', ...result.data });
         }

@@ -3,7 +3,12 @@ import { Answer } from '../exam/types';
 import { Coordinate } from '@/src/types/coordinate-axis.types';
 import { Result } from '@/src/utils/result';
 
-export type InitResult = (answers: Answer[]) => Promise<
+export type InitResultArg = {
+  answers?: Answer[];
+  coordinate?: Coordinate;
+};
+
+export type InitResult = (arg: InitResultArg) => Promise<
   Result<{
     coordinate: Coordinate;
     content: ResultContent;
@@ -14,7 +19,7 @@ export type InitResult = (answers: Answer[]) => Promise<
 export type GetStoredState = () =>
   | { status: 'in_progress' | 'invalid' }
   | { status: 'success'; answers: Answer[] };
-export type CalculateAnalysis = (answers: Answer[]) => AnalysisContext;
+export type CalculateAnalysis = (args: InitResultArg) => AnalysisContext;
 export type GenerateContents = (context: AnalysisContext) => ResultContent;
 
 export interface PoliticalCoordinates {
@@ -30,14 +35,8 @@ export type QuadrantType =
 
 export type DominantAxis = 'economic' | 'social' | 'balanced';
 
-export interface DimensionScores {
-  economic: number;
-  social: number;
-}
-
 export interface AnalysisContext {
   coordinates: PoliticalCoordinates;
-  scores: DimensionScores;
   quadrant: QuadrantType;
   dominantAxis: DominantAxis;
   intensity: number;
