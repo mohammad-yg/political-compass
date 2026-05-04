@@ -27,13 +27,10 @@ const eslintConfig = defineConfig([
           patterns: [
             {
               group: [
-                '@/src/*/*/**', // block deep imports
-                '!@/src/*/*/index', // allow module index
-                '!@/src/*/*/types', // allow types file (optional)
-                '!@/src/*/*/server', // allow server index file (optional)
+                '@/src/*/*/*/**', // block deep imports
               ],
               message:
-                "Direct deep imports are not allowed. Import from the module's public API instead: @/src/[module]/[submodule]/index or @/src/[module]/[submodule]/types",
+                "Direct deep imports are not allowed. Import from the module's public API instead: @/src/modules/[submodule]/index",
             },
             {
               group: [
