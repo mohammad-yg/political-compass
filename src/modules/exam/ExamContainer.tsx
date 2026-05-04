@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+
 import { ExamCard } from './components/ExamCard';
 import { examRegistry } from './exam-registry';
 import { useExam } from './hooks/use-exam';
@@ -10,7 +11,7 @@ type Props = {
   redirect: (path: string) => void;
 };
 
-export const ExamContainer = (props: Props) => {
+export const ExamContainer = ({ redirect }: Props) => {
   const { handleAnswer, handleFinish, handleGoNext, handleGoPrev, ...state } =
     useExam({
       initExam: examRegistry.initExam,
@@ -20,9 +21,9 @@ export const ExamContainer = (props: Props) => {
 
   useEffect(() => {
     if (state.status === 'finished') {
-      props.redirect(paths.result);
+      redirect(paths.result);
     }
-  }, [state.status]);
+  }, [redirect, state.status]);
 
   if (state.status === 'error') throw state.error;
 
