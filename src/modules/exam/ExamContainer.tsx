@@ -23,7 +23,7 @@ export const ExamContainer = ({ redirect }: Props) => {
     if (state.status === 'finished') {
       redirect(paths.result);
     }
-  }, [redirect, state.status]);
+  }, [state.status, redirect]);
 
   if (state.status === 'error') throw state.error;
 
