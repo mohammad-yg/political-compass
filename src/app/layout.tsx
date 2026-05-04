@@ -1,25 +1,27 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+
+import './globals.css';
+import { InitClient } from '@/src/lib/init-client';
 
 const iranYekan = localFont({
   src: [
     {
-      path: "../../public/assets/fonts/yekan-font/Yekan.woff2",
+      path: '../../public/assets/fonts/yekan-font/Yekan.woff2',
     },
   ],
-  variable: "--font-iran-yekan",
-  display: "swap",
+  variable: '--font-iran-yekan',
+  display: 'swap',
   preload: true,
 });
 
 export const metadata: Metadata = {
-  title: "قطب نمای سیاسی",
+  title: 'قطب نمای سیاسی',
   description:
-    "با انجام یه آزمون که کمتر از 1 دقیقه از وقتت رو میگیره مختصات افکارت روی قطب نمای سیاسی پیدا کن",
+    'با انجام یه آزمون که کمتر از 1 دقیقه از وقتت رو میگیره مختصات افکارت روی قطب نمای سیاسی پیدا کن',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -30,7 +32,10 @@ export default function RootLayout({
       lang="fa"
       className={`${iranYekan.variable} h-full antialiased`}
     >
-      <body className="h-full p-3 relative">{children}</body>
+      <InitClient />
+      <body className="h-full max-w-lg mx-auto">
+        <div className="p-3 relative">{children}</div>
+      </body>
     </html>
   );
 }

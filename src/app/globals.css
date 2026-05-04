@@ -1,19 +1,23 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 @plugin "@tailwindcss/typography";
+@source "../app/**.tsx";
+@source "../components/**.tsx";
+@source "../modules/**.tsx";
 
-:root {}
+:root {
+}
 
 @theme inline {
   --font-sans: var(--font-iran-yekan);
 
-  --color-primary: #1E3A8A;
-  --color-secondary: #2563EB;
-  --color-accent: #F59E0B;
+  --color-primary: #1e3a8a;
+  --color-secondary: #2563eb;
+  --color-accent: #f59e0b;
 
   --color-background: #f3f3f3;
-  --color-surface: #FFFFFF;
+  --color-surface: #ffffff;
 
-  --color-text: #0F172A;
+  --color-text: #0f172a;
   --color-border: #bbb;
 }
 

@@ -1,16 +1,17 @@
-"use client";
+'use client';
 
-import { cn } from "@/src/lib/cn";
-import React from "react";
+import React from 'react';
+
+import { cn } from '@/src/utils/cn';
 
 type ButtonVariant =
-  | "primary"
-  | "secondary"
-  | "outline"
-  | "ghost"
-  | "link"
-  | "destructive";
-type ButtonSize = "sm" | "md" | "lg";
+  | 'primary'
+  | 'secondary'
+  | 'outline'
+  | 'ghost'
+  | 'link'
+  | 'destructive';
+type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -21,29 +22,29 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
     {
-      variant = "primary",
-      size = "md",
+      variant = 'primary',
+      size = 'md',
       isLoading = false,
       className,
       children,
       disabled,
       ...props
     },
-    ref,
+    ref
   ) => {
     const variants: Record<ButtonVariant, string> = {
-      primary: "bg-primary text-white hover:bg-primary/90",
-      secondary: "bg-secondary text-white hover:bg-secondary/90",
-      outline: "border border-border text-text hover:bg-surface",
-      ghost: "hover:bg-accent text-text",
-      link: "text-primary underline-offset-4 hover:underline",
-      destructive: "bg-red-600 text-white hover:bg-red-700",
+      primary: 'bg-primary text-white hover:bg-primary/90',
+      secondary: 'bg-secondary text-white hover:bg-secondary/90',
+      outline: 'border border-border text-text hover:bg-surface',
+      ghost: 'hover:bg-accent text-text',
+      link: 'text-primary underline-offset-4 hover:underline',
+      destructive: 'bg-red-600 text-white hover:bg-red-700',
     };
 
     const sizes: Record<ButtonSize, string> = {
-      sm: "h-8 px-3 text-sm",
-      md: "h-10 px-4 text-sm",
-      lg: "h-12 px-6 text-base",
+      sm: 'h-8 px-3 text-sm',
+      md: 'h-10 px-4 text-sm',
+      lg: 'h-12 px-6 text-base',
     };
 
     return (
@@ -51,10 +52,10 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         disabled={disabled || isLoading}
         className={cn(
-          "inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none",
+          'inline-flex items-center justify-center rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none',
           variants[variant],
           sizes[size],
-          className,
+          className
         )}
         {...props}
       >
@@ -84,7 +85,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         )}
       </button>
     );
-  },
+  }
 );
 
-Button.displayName = "Button";
+Button.displayName = 'Button';

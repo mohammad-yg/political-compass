@@ -1,7 +1,8 @@
-"use client";
+'use client';
 
-import { cn } from "@/src/lib/cn";
-import * as React from "react";
+import * as React from 'react';
+
+import { cn } from '@/src/utils/cn';
 
 type RadioGroupContextType = {
   value?: string;
@@ -43,7 +44,7 @@ export function RadioGroup({
     <RadioGroupContext.Provider
       value={{ value: currentValue, onChange: handleChange, name }}
     >
-      <div className={cn("flex flex-col gap-3", className)}>{children}</div>
+      <div className={cn('flex flex-col gap-3', className)}>{children}</div>
     </RadioGroupContext.Provider>
   );
 }
@@ -65,9 +66,9 @@ export function RadioItem({
   return (
     <label
       className={cn(
-        "flex items-center gap-3 cursor-pointer rounded-md border border-border p-3 select-none transition-colors shadow-md",
-        checked && "bg-primary text-white",
-        className,
+        'flex items-center gap-3 cursor-pointer rounded-md border border-border p-3 select-none transition-colors shadow-md',
+        checked && 'bg-primary text-white',
+        className
       )}
     >
       <span className="relative flex items-center justify-center">
@@ -81,8 +82,8 @@ export function RadioItem({
         />
         <span
           className={cn(
-            "h-4 w-4 rounded-full border border-border flex items-center justify-center transition-colors",
-            checked && "border-white",
+            'h-4 w-4 rounded-full border border-border flex items-center justify-center transition-colors',
+            checked && 'border-white'
           )}
         >
           {checked && <span className="h-2 w-2 rounded-full bg-white" />}

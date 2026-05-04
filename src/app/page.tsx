@@ -1,6 +1,7 @@
-import { redirect } from "next/navigation";
-import routes from "../utils/routes";
+import { redirect } from 'next/navigation';
+
+import paths from '@/src/lib/paths';
 
 export default function Home() {
-  redirect(routes.landing);
+  redirect(paths.landing);
 }
