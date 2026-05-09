@@ -25,7 +25,9 @@
   },
   "workbench.colorCustomizations": {
     "activityBar.background": "#163413",
-    "titleBar.activeBackground": "#1F491B",
-    "titleBar.activeForeground": "#F8FCF7"
+    "titleBar.activeBackground": "#491b1b",
+    "titleBar.activeForeground": "#F8FCF7",
+    "titleBar.inactiveBackground": "#302D28",
+    "titleBar.inactiveForeground": "#FBFBFB"
   }
 }
