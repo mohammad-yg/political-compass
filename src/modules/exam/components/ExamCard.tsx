@@ -45,9 +45,14 @@ export const ExamCard: FC<Props> = ({
           ))}
         </RadioGroup>
       </div>
-      <div className="absolute bottom-2 right-2 left-2 flex gap-2">
+      <div className="absolute bottom-6 right-2 left-2 flex gap-2">
         {!isFirst && (
-          <Button className="flex-2 gap-2" variant="secondary" onClick={onPrev}>
+          <Button
+            className="flex-2 gap-2"
+            variant="secondary"
+            onClick={onPrev}
+            size="lg"
+          >
             <ChevronRightIcon className="size-4" />
             قبلی
           </Button>
@@ -55,6 +60,7 @@ export const ExamCard: FC<Props> = ({
         {!isLast && (
           <Button
             className="flex-3 gap-2"
+            size="lg"
             disabled={!canGoNext}
             onClick={onNext}
           >
@@ -65,6 +71,7 @@ export const ExamCard: FC<Props> = ({
         {isLast && (
           <Button
             className="flex-3 gap-2"
+            size="lg"
             disabled={!canGoNext}
             onClick={onFinish}
           >
