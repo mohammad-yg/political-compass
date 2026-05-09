@@ -14,7 +14,7 @@ export const ResultShareButton: FC<Props> = ({ shareData }) => {
   const handleShare = async () => {
     if (navigator.share && navigator.canShare(shareData)) {
       try {
-        await navigator.share({});
+        await navigator.share(shareData);
       } catch (error) {
         logger.error('result', 'share', { error }).catch();
       }
